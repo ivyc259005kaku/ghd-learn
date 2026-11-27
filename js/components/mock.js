@@ -2,7 +2,13 @@
    mock.js — ソフトの画面見本を作る
    ui(設定) で HTML を返す。win()=GitHub Desktop、dlg()=ダイアログ、web()=ブラウザ
    ========================================================== */
-const cls=(s,id)=>s.hl===id?' hl':'';
+/** ドロップ先の番号 */
+const NUM=['①','②','③','④','⑤','⑥','⑦','⑧'];
+/** ドロップ先の印（並べる練習の画面見本用）。
+    class="…${Z(0)}" のように class の最後に書くと、class="… dz" data-i="0" data-n="①" になる */
+const Z=i=>` dz" data-i="${i}" data-n="${NUM[i]}`;
+/** 見本の部品に付けるクラス。hl＝赤く光らせる、dz:{部品id:番号}＝ドロップ先にする */
+const cls=(s,id)=>id===undefined?'':(s.hl===id?' hl':'')+(s.dz&&s.dz[id]!==undefined?Z(s.dz[id]):'');
 function win(s){
   const menus=['File','Edit','View','Repository','Branch','Help'];
   const mb=menus.map(m=>{
