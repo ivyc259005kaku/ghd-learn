@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Desktop やさしい教室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/stepper.css">
+<link rel="stylesheet" href="css/mock.css">
+<link rel="stylesheet" href="css/practice.css">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 28V6M8 18c0-5 5-6 9-6h4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="28" r="4" fill="#1d6b47"/><circle cx="8" cy="6" r="4" fill="#1d6b47"/><circle cx="25" cy="12" r="4" fill="#d4472a"/></svg><span>GitHub Desktop やさしい教室</span></a>
+  <button id="mb" class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>メニュー</span></button>
+  <nav id="menu" class="menu" hidden>
+    <a class="nv" href="#home" data-nav="home">目次</a>
+    <a class="nv" href="#practice" data-nav="practice">並べる練習</a>
+    <a class="nv" href="#test" data-nav="test">まとめテスト</a>
+    <a class="nv" href="#words" data-nav="words">ことば辞典</a>
+    <button id="fs" class="nv" type="button" aria-pressed="false">文字を大きく</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer class="band foot"><div class="in">画面の見本は GitHub Desktop 3 系（英語表示）・Windows を想定しています。バージョンや Mac では、ボタンの名前や位置が少し違うことがあります。Mac の <span class="kbd">Ctrl</span> は <span class="kbd">⌘</span>（command）に読みかえてください。</div></footer>
+
+<!-- 読み込む順番が大事です：util → state → データ → 部品 → ページ → main -->
+<script src="js/util.js"></script>
+<script src="js/state.js"></script>
+<script src="js/data/scenes.js"></script>
+<script src="js/data/chapters.js"></script>
+<script src="js/data/practice.js"></script>
+<script src="js/data/words.js"></script>
+<script src="js/components/mock.js"></script>
+<script src="js/components/player.js"></script>
+<script src="js/components/stepper.js"></script>
+<script src="js/components/dnd.js"></script>
+<script src="js/components/quiz.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

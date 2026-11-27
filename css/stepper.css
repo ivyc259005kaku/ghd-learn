@@ -1,0 +1,23 @@
+/* ==========================================================
+   stepper.css — 手順を1つずつ
+   手順の番号・本文・前後ボタン、一覧と FAQ の開閉
+   ========================================================== */
+.stepper{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,26px)}
+.sh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:6px}
+.sn{background:var(--g);color:var(--bg);border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:13px;padding:0}
+.dots button.on{background:var(--g);border-color:var(--g);color:var(--bg)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.sbody p{font-size:inherit}
+.kbd{display:inline-block;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:.88em;background:var(--soft);white-space:nowrap}
+.en{font-weight:700;color:var(--c);white-space:nowrap}
+.snav{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{font-size:15px;color:var(--mute);margin-top:8px}
+.tips li{margin-bottom:8px}
+details.all,details.faq{border:2px solid var(--line);border-radius:14px;margin-top:14px;background:var(--card)}
+details.all summary,details.faq summary{padding:12px 18px;min-height:48px;cursor:pointer;font-weight:700}
+details.all ol,details.faq div{padding:0 20px 14px 40px;margin:0}
+details.faq div{padding-left:20px}
+
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}}

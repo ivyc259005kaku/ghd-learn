@@ -1,0 +1,40 @@
+/* ==========================================================
+   practice.css — 並べる練習（ドラッグ＆ドロップ）
+   PC：左に枠・右に選択肢 ／ スマホ：選択肢を画面下に固定し横スライド
+   ========================================================== */
+.ex{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px);margin-bottom:24px}
+.exd{margin-bottom:4px}.ex .hint{margin:0 0 12px}
+.dndg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.slots{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:center;border:3px dashed var(--line);border-radius:12px;padding:5px 8px;min-height:56px;cursor:pointer;transition:background .2s,border-color .2s}
+.slot .sl{font-weight:700;color:var(--g);white-space:nowrap;font-size:15px}
+.slot .sl.enl{color:var(--c);white-space:normal;line-height:1.3}
+.slot:has(.enl){grid-template-columns:8.5em minmax(0,1fr)}
+.slot.over{background:var(--g2);border-color:var(--g)}
+.slot.good{border-style:solid;border-color:var(--ok);background:var(--g2)}
+.slot.bad{border-style:solid;border-color:var(--ng);background:var(--c2)}
+.slot .ph{color:var(--mute);font-size:15px}
+.slot .chip{width:100%;padding:5px 12px;min-height:42px}
+.pane{position:sticky;top:72px;background:var(--soft);border-radius:14px;padding:12px}
+.pl{margin:0 0 8px;font-weight:700;font-size:16px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;align-content:flex-start}
+.pane .snav{margin-top:12px}.sw{display:none;font-weight:500;color:var(--mute);margin-left:6px}
+.pane .sbtn{min-height:44px;padding:4px 14px;font-size:16px}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;background:var(--card);border:2px solid var(--g);border-radius:12px;padding:6px 12px;font-size:16px;line-height:1.45;cursor:grab;box-shadow:0 2px 0 var(--g);min-height:44px;text-align:left}
+html.big .chip{font-size:18px}
+.chip.sel{background:var(--g);color:var(--bg)}
+.ghost{position:fixed;z-index:100;pointer-events:none;opacity:.92;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:80vw}
+.res{margin-top:12px;font-weight:700}
+.res.ok{color:var(--ok)}.res.ng{color:var(--ng)}
+
+@media(max-width:820px){
+.dndg{grid-template-columns:minmax(0,1fr)}
+.pane{top:auto;bottom:0;padding:8px 10px;box-shadow:0 -6px 18px rgba(0,0,0,.14);border:2px solid var(--line);z-index:4}
+.pl{margin:0 0 4px;font-size:14px}
+.bank{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;min-height:0;align-items:stretch}
+.bank .chip{flex:none;width:min(240px,66vw);scroll-snap-align:start;touch-action:pan-x;font-size:15px}
+.pane .snav{margin-top:6px;gap:6px;flex-wrap:nowrap}
+.pane .sbtn{flex:1;padding:4px 6px;font-size:15px;white-space:nowrap}
+.slot{grid-template-columns:4.2em minmax(0,1fr);min-height:52px}
+.slot:has(.enl){grid-template-columns:7.2em minmax(0,1fr)}
+.slot .sl.enl{font-size:14px}.sw{display:inline}}
