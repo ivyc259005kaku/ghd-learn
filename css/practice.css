@@ -31,7 +31,7 @@ html.big .chip{font-size:18px}
 
 /* ---------- 画面見本つきの練習（.scene） ---------- */
 .dndg.scene{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"scr slots" "scr pane"}
-.dndg.scene .scr{grid-area:scr}.dndg.scene .slots{grid-area:slots}.dndg.scene .pane{grid-area:pane;position:static}
+.dndg.scene .scrw{grid-area:scr}.dndg.scene .slots{grid-area:slots}.dndg.scene .pane{grid-area:pane;position:static}
 .scr{background:var(--soft);border-radius:14px;padding:16px 14px}
 .scn{display:grid;gap:14px}.scn.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.scn .full{grid-column:1/-1}
 .scn .dlg{max-width:none}

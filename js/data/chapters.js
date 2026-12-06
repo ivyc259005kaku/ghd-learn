@@ -1,20 +1,21 @@
 /* ==========================================================
    chapters.js — 各章の中身（データ）
    章を足すときは CH に1つ追加するだけ。項目：
-   id, t(題), sub(副題), sc(アニメ場面キー), intro, words, steps[{h,b,ui}], tips, dnd(練習キー), faq, quiz[{q,o,x}]
+   id, col(章の色。入門＝緑、基本操作＝青、ブランチ＝黄、困ったとき＝灰), t(題), sub(副題), sc(アニメ場面キー), intro, words, steps[{h,b,ui}], tips, dnd(練習キー), faq, quiz[{q,o,x}]
    ※ quiz の o は「1つ目が正解」。表示のときに自動でシャッフルされる
    ※ steps の ui は mock.js の見本（t:"win"|"dlg"|"web" か h:"自由なHTML"）。hl で光らせる場所を指定
    ========================================================== */
 const CH=[
-{id:'ch1',t:'まずは全体像をつかもう',sub:'Git・GitHub・GitHub Desktop は何がちがう？',sc:'A',
+{id:'ch1',col:'#1d6b47',t:'まずは全体像をつかもう',sub:'Git・GitHub・GitHub Desktop は何がちがう？',sc:'A',
 intro:'最初に名前が3つも出てきて、ここでつまずく人がとても多いです。安心してください。たとえ話で、ひとつずつ整理します。この章では、まだ何も操作しません。',
 words:[['Git','ギット','変更の記録を取る「しくみ」の名前。タイムマシン付きのノートのようなもの。'],['GitHub','ギットハブ','インターネット上の「倉庫」。ファイルと記録を預けて、ほかの人と共有できるウェブサイト。'],['GitHub Desktop','ギットハブ・デスクトップ','パソコンと倉庫をつなぐ無料アプリ。命令を打たず、ボタンで操作できる。'],['リポジトリ','Repository','プロジェクト1つ分のファイルと記録を入れる「箱」。フォルダのようなもの。']],
 tips:['GitHub Desktop の画面は英語です。この教室では、英語のボタン名を '+E('赤い文字')+' で書き、読み方と意味をそえます。','英語が読めなくても大丈夫。「場所」と「形」で覚えれば操作できます。','わからない言葉は、上の「ことば辞典」でいつでも調べられます。'],
 quiz:[{q:'GitHub（ギットハブ）をたとえると、どれに近いでしょう？',o:['インターネット上の倉庫','パソコンの中のごみ箱','文字を打つためのアプリ','ウイルス対策ソフト'],x:'GitHub はインターネット上にファイルと記録を預けておく「倉庫」のようなウェブサイトです。'},
 {q:'GitHub Desktop の役割はどれ？',o:['パソコンと GitHub を、ボタン操作でつなぐ','写真をきれいに加工する','インターネットを速くする','メールを送る'],x:'GitHub Desktop は、パソコンと倉庫（GitHub）の間でファイルや記録を出し入れするアプリです。'},
+{q:'GitHub Desktop の「Commit」ボタンは、どんな役割？',o:['今の状態をセーブポイントとしてパソコンに記録する','ファイルを GitHub から消す','パソコンの電源を切る','パスワードを変える'],x:'GitHub Desktop の役割は「①見張る（変更を見つける）②記録する（Commit）③運ぶ（Push / Pull）」の3つです。'},
 {q:'「リポジトリ」とは何のこと？',o:['プロジェクトのファイルと記録を入れる箱','パスワードのこと','英語の辞書','パソコンの電源ボタン'],x:'リポジトリは、1つのプロジェクト用の「箱」です。中にファイルと、変更の記録がまとめて入っています。'}]},
 
-{id:'ch2',t:'準備：アカウントとアプリ',sub:'GitHub に登録して、GitHub Desktop を入れる',sc:'A',
+{id:'ch2',col:'#1d6b47',t:'準備：アカウントとアプリ',sub:'GitHub に登録して、GitHub Desktop を入れる',sc:'S',
 intro:'GitHub を使うには「アカウント（利用者登録）」が必要です。そのあと GitHub Desktop をパソコンに入れて、アカウントでつなぎます。登録もアプリも無料です。',
 words:[['アカウント','Account','サービスを使うための利用者登録。ユーザー名とパスワードで本人だと確かめる。'],['Sign up','サインアップ','新しくアカウントを作ること（新規登録）。'],['Sign in','サインイン','作ったアカウントで入ること（ログイン）。'],['Authorize','オーソライズ','「許可する」という意味。アプリに使ってよいとOKを出す。']],
 steps:[
@@ -33,7 +34,7 @@ quiz:[{q:'GitHub で新しくアカウントを作るときに押すボタンは
 {q:'GitHub Desktop は、どこから入手するのが正しい？',o:['公式サイト desktop.github.com','知らない人から届いたメールの添付ファイル','検索で一番上に出た、よく分からないサイト','どこからでも同じ'],x:'ニセモノを避けるため、必ず公式サイト desktop.github.com からダウンロードします。'},
 {q:'サインインの途中、ブラウザで押すボタンは？',o:['Authorize desktop（許可する）','Cancel（やめる）','Report（報告する）','Block（ブロックする）'],x:'Authorize は「許可する」。GitHub Desktop があなたのアカウントを使ってよい、と OK を出すボタンです。'}]},
 
-{id:'ch3',t:'リポジトリ（箱）を作る',sub:'New repository と Publish repository',sc:'R',
+{id:'ch3',col:'#2f6fd6',t:'リポジトリ（箱）を作る',sub:'New repository と Publish repository',sc:'R',
 intro:'いよいよ GitHub Desktop を操作します。まずはプロジェクト用の箱「リポジトリ」をパソコンに作り、それを GitHub にも公開（アップロード）します。',
 words:[['New repository','ニュー・リポジトリ','新しいリポジトリ（箱）を作る。'],['Local path','ローカル・パス','パソコンの中の「どこに」保存するかという場所。'],['README','リードミー','「最初に読んでね」という説明書きのファイル。'],['Publish','パブリッシュ','「公開する」。GitHub に載せること。']],
 steps:[
@@ -51,7 +52,7 @@ quiz:[{q:'新しいリポジトリを作るメニューは？',o:['File → New 
 {q:'「Initialize this repository with a README」にチェックすると？',o:['説明書きファイル README が最初から作られる','パソコンが初期化される','ファイルが全部消える','画面が日本語になる'],x:'Initialize は「最初に準備する」の意味。こわいことは起きません。README という説明書きファイルが作られるだけです。'},
 {q:'自分だけが見られる「非公開」の箱にするには？',o:['公開するときに Keep this code private にチェックを入れる','箱の名前を private にする','パソコンの電源を切る','何をしても全員に見える'],x:'Publish repository の画面で Keep this code private にチェックが入っていれば非公開です。'}]},
 
-{id:'ch4',t:'変更を記録する：コミット',sub:'セーブポイントを作る',sc:'B',
+{id:'ch4',col:'#2f6fd6',t:'変更を記録する：コミット',sub:'セーブポイントを作る',sc:'B',
 intro:'ファイルを書き変えたら、その状態を「記録」しておきます。これがコミット（Commit）です。ゲームのセーブポイントのように、あとから見返したり戻したりできます。',
 words:[['Commit','コミット','今の状態を記録すること。セーブポイント。'],['Changes','チェンジズ','「変更」。前回の記録から変わったファイルの一覧。'],['Summary','サマリー','「要約」。何をしたかの短いメッセージ。必ず書く。'],['History','ヒストリー','「履歴」。これまでのコミットの一覧。']],
 steps:[
@@ -67,7 +68,7 @@ quiz:[{q:'コミットをたとえると、どれに近い？',o:['ゲームの�
 {q:'Summary（サマリー）欄には何を書く？',o:['何をしたかの短いメッセージ','パスワード','自分の住所','何も書かなくてよい'],x:'Summary は必須です。空のままだと Commit ボタンが押せません。'},
 {q:'コミットした直後、GitHub（倉庫）には変更が届いている？',o:['まだ届いていない（Push が必要）','もう届いている','消えてしまう','自動で印刷される'],x:'コミットはパソコンの中だけの記録。GitHub へは Push origin で送ります。'}]},
 
-{id:'ch5',t:'送る・受け取る：プッシュとプル',sub:'Push origin / Fetch origin / Pull origin',sc:'C',
+{id:'ch5',col:'#2f6fd6',t:'送る・受け取る：プッシュとプル',sub:'Push origin / Fetch origin / Pull origin',sc:'C',
 intro:'パソコンで作った記録を GitHub に送るのが「プッシュ」、GitHub の新しい記録をパソコンに取り込むのが「プル」です。どちらも画面右上の同じ場所のボタンで行います。',
 words:[['origin','オリジン','GitHub 上の倉庫のこと（元の場所）。'],['Push','プッシュ','「押し出す」。パソコンの記録を GitHub へ送る。'],['Fetch','フェッチ','「取ってくる」。GitHub に新しい記録があるか見に行くだけ。ファイルは変わらない。'],['Pull','プル','「引っぱる」。GitHub の新しい記録をパソコンに取り込む。']],
 steps:[
@@ -81,7 +82,7 @@ quiz:[{q:'「Push origin」を押すと、何が起きる？',o:['パソコン�
 {q:'ボタンに「Pull origin ↓2」と出ています。どういう意味？',o:['GitHub に、まだ取り込んでいない記録が2つある','エラーが2つある','ファイルが2つ消えた','2分待ってください'],x:'↓の数字は、GitHub からまだ受け取っていない記録の数です。'},
 {q:'作業を始める前の、良い習慣はどれ？',o:['Fetch origin で新しい記録がないか確かめる','とりあえず変更を全部取り消す','毎回パソコンを再起動する','ブランチを全部消す'],x:'先に Fetch しておくと、ほかの人の変更とぶつかる（コンフリクト）のを防ぎやすくなります。'}]},
 
-{id:'ch6',t:'ブランチ：本流をこわさずに試す',sub:'New branch と Publish branch',sc:'D',
+{id:'ch6',col:'#c98a0b',t:'ブランチ：本流をこわさずに試す',sub:'New branch と Publish branch',sc:'D',
 intro:'ブランチ（Branch）は「枝」という意味です。完成品の main（本流）をそのままにして、枝分かれした場所で新しいことを試せます。失敗しても main は安全です。',
 words:[['Branch','ブランチ','枝。本流から分かれた作業用の場所。'],['main','メイン','最初からある本流のブランチ。完成品を置く。'],['Current branch','カレント・ブランチ','「今いるブランチ」。画面上のまん中に表示される。'],['Publish branch','パブリッシュ・ブランチ','作ったブランチを GitHub にも載せる。']],
 steps:[
@@ -100,24 +101,35 @@ quiz:[{q:'ブランチを作るいちばんの理由は？',o:['本流（main）
 {q:'作ったブランチを GitHub にも載せるボタンは？',o:['Publish branch','Discard changes','Undo','Sign out'],x:'Publish branch で GitHub 上にも同じ枝ができます。'},
 {q:'ブランチ名として、いちばん良いのはどれ？',o:['add-profile','プロフィール 追加 です','（空欄のまま）','a'],x:'何の作業かが分かる、英語の小文字とハイフンの名前が良いです。'}]},
 
-{id:'ch7',t:'プルリクエストとマージ',sub:'枝の変更を本流に合流させる',sc:'E',
-intro:'ブランチでの作業が終わったら、main に合流（マージ）させます。そのとき「入れていいですか？」と確認をお願いするのがプルリクエスト（Pull request、略して PR）です。ひとりで使うときも、変更内容を見直す良い機会になります。',
+{id:'ch7',col:'#c98a0b',t:'プルリクエストとマージ',sub:'枝の変更を本流に合流させる',sc:'E',
+intro:'ブランチでの作業が終わったら、main に合流（マージ）させます。そのとき「入れていいですか？」と確認をお願いするのがプルリクエスト（Pull request、略して PR）です。<b>つまずく人がいちばん多いところ</b>です。大事なのは「向き（base ← compare）」「直すときは同じブランチで」「マージは2回押す」「最後にパソコンも Pull」の4つ。',
 words:[['Pull request','プルリクエスト','「この変更を取り込んで」というお願い。PR と略す。'],['Merge','マージ','合流・合体させること。'],['Files changed','ファイルズ・チェンジド','PR の中で、変わった中身を見るタブ。'],['Delete branch','デリート・ブランチ','役目を終えた枝を消すお片付け。']],
 steps:[
 {h:'「Create Pull Request」を押す',b:`ブランチ ${K('add-profile')} でコミットと Push が済んだら、GitHub Desktop の右側に ${E('Create Pull Request')} というボタンが出ます。押すとブラウザが開きます。<br>（見つからないときは ${E('Branch')} メニュー → ${E('Create Pull Request')}、キーボードは ${K('Ctrl')} + ${K('R')}）`,ui:{t:'win',br:'add-profile',right:'<div class="empty">No local changes</div><div class="sug">Create a Pull Request from your current branch<br><span class="b hl">Create Pull Request</span></div>'}},
 {h:'タイトルと説明を書く',b:`ブラウザに「Open a pull request」という画面が出ます。上の欄に<b>タイトル</b>（何をしたか）、下の大きな欄に<b>説明</b>（なぜ・どこを見てほしいか）を書きます。日本語でOKです。上の方に ${K('base: main ← compare: add-profile')} とあれば、「add-profile を main に入れる」という正しい向きです。`,ui:{t:'web',url:'github.com/yamada-hanako/my-first-repo/compare/main...add-profile',body:'<h4>Open a pull request</h4><p style="margin:0 0 6px;font-size:12.5px">base: main ← compare: add-profile</p><div class="inp v hl">プロフィールに趣味を追加</div><div class="inp v" style="min-height:50px">README に趣味を1行足しました。</div><span class="gb">Create pull request</span>'}},
 {h:'「Create pull request」を押す',b:`緑の ${E('Create pull request')} を押します。これで「お願いの手紙」が出せました。`,ui:{t:'web',url:'github.com/yamada-hanako/my-first-repo/compare/main...add-profile',body:'<h4>Open a pull request</h4><div class="inp v">プロフィールに趣味を追加</div><div class="inp v" style="min-height:50px">README に趣味を1行足しました。</div><span class="gb hl">Create pull request</span>'}},
 {h:'中身を確認する',b:`${E('Files changed')}（変わったファイル）タブを押すと、変更点が緑と赤で表示されます。仲間がいるときは、ここで確認やコメントをしてもらいます。ひとりなら、自分で見直しましょう。`,ui:{t:'web',url:'github.com/yamada-hanako/my-first-repo/pull/1',body:'<h4>プロフィールに趣味を追加 #1</h4><div class="gtabs"><span class="on">Conversation</span><span>Commits</span><span class="hl">Files changed</span></div><div class="add" style="padding:4px 8px;font-family:monospace">+趣味は写真です。</div>'}},
-{h:'「Merge pull request」→「Confirm merge」',b:`Conversation タブの下の方にある緑の ${E('Merge pull request')}（マージする）を押し、続けて出てくる ${E('Confirm merge')}（マージを確定する）を押します。`,ui:{t:'web',url:'github.com/yamada-hanako/my-first-repo/pull/1',body:'<h4>プロフィールに趣味を追加 #1</h4><p style="margin:0 0 8px">✓ This branch has no conflicts with the base branch</p><span class="gb hl">Merge pull request</span>'}},
+{h:'「直して」と言われたら',b:`仲間から ${E('Conversation')} タブにコメントで「ここを直して」と言われることがあります。<br>① GitHub Desktop で、<b>同じブランチ（add-profile）のまま</b>ファイルを直して保存<br>② Summary を書いて ${E('Commit to add-profile')} → ${E('Push origin')}<br>これだけで、PR に新しいコミットが<b>自動で追加</b>されます。PR を閉じたり、作り直したりする必要はありません。`,ui:{t:'web',url:'github.com/yamada-hanako/my-first-repo/pull/1',body:'<h4>プロフィールに趣味を追加 #1</h4><div class="gtabs"><span class="on">Conversation</span><span>Commits 2</span><span>Files changed</span></div><div class="inp v" style="margin-bottom:8px"><b>sato</b> commented：「写真」を「カメラ」に直してもらえますか？</div><div class="inp v hl">yamada added 1 commit：趣味の言葉を修正</div>'}},
+{h:'「Merge pull request」→「Confirm merge」',b:`Conversation タブの下の方にある緑の ${E('Merge pull request')}（マージする）を押し、続けて出てくる ${E('Confirm merge')}（マージを確定する）を押します。<br><b>2回押して、はじめて合流</b>します。1回目だけで止めないように注意。<br>※ ${E('Close pull request')} は「合流しないで閉じる」ボタンなので押さないように。`,ui:{t:'web',url:'github.com/yamada-hanako/my-first-repo/pull/1',body:'<h4>プロフィールに趣味を追加 #1</h4><p style="margin:0 0 8px">✓ This branch has no conflicts with the base branch</p><span class="gb hl">Merge pull request</span>'}},
 {h:'ブランチを片付ける（任意）',b:`「Pull request successfully merged and closed」と出たら完了です。横の ${E('Delete branch')}（ブランチ削除）を押すと、役目を終えた枝を GitHub から片付けられます。変更は main に入っているので消えません。`,ui:{t:'web',url:'github.com/yamada-hanako/my-first-repo/pull/1',body:'<p style="margin:0 0 8px"><b style="color:#8250df">Merged</b> Pull request successfully merged and closed</p><span class="gb2 hl">Delete branch</span>'}},
 {h:'パソコンの main も最新にする',b:`GitHub Desktop に戻り、${E('Current branch')} から ${K('main')} に切り替えます。${E('Fetch origin')} → ${E('Pull origin')} を押すと、マージ後の main があなたのパソコンにも入ります。`,ui:{t:'win',br:'main',act:'Pull origin ↓2',sub:'Last fetched just now',hl:'act'}}],
+faq:[
+['「Create Pull Request」ボタンが出てこない',`よくある原因は3つです。① ブランチをまだ ${E('Publish branch')} / ${E('Push origin')} していない → 先に送る。② 今 ${K('main')} にいる → ${E('Current branch')} で作業したブランチに切り替える。③ 画面に出ていないだけ → ${E('Branch')} メニュー → ${E('Create Pull Request')}（${K('Ctrl')}+${K('R')}）。`],
+['「There isn\'t anything to compare」と出た',`「比べる変更がない」という意味です。base と compare が同じブランチになっていないか、変更を Push し忘れていないかを確認します。`],
+['向きが逆（main → add-profile）になっていた',`画面上の ${K('base: main ← compare: add-profile')} が正しい向きです。作る前なら base の ▼ で選び直します。もう作ってしまったら ${E('Close pull request')} で閉じて、正しい向きで作り直します。`],
+['「This branch has conflicts」と出た',`同じ所が main 側でも変えられていて、ぶつかっています。GitHub Desktop で作業ブランチにいる状態で ${E('Branch')} → ${E('Update from main')}（バージョンによっては Update from default branch）を選び、出てきたコンフリクトを直してコミット → ${E('Push origin')}。PR は自動で更新されます（直し方は第8章）。`],
+['マージしたのに、パソコンのファイルが古いまま',`マージは GitHub の上で起きたので、パソコンにはまだ届いていません。${E('Current branch')} で ${K('main')} に切り替えて、${E('Fetch origin')} → ${E('Pull origin')} を押します。`],
+['「Merge pull request」が灰色で押せない / まちがえて Close した',`灰色のときは、チームで「確認（レビュー）が済むまでマージ禁止」などの決まりがあるかもしれません。仲間に確認しましょう。まちがえて ${E('Close pull request')} を押したときは、同じ画面の ${E('Reopen pull request')} で開き直せます。`],
+['マージ後も、同じブランチで作業を続けていいの？',`おすすめしません。マージが済んだブランチは片付けて、次の作業は <b>最新の main から新しいブランチ</b>を作って始めましょう。古い枝のまま続けると、次の PR でコンフリクトが起きやすくなります。`]],
 tips:['「This branch has conflicts」と出たら、同じ場所が別々に変えられています。第8章の「コンフリクト」を見てください。','マージしたあと、パソコンに残った古いブランチは '+E('Branch')+' → '+E('Delete…')+' で消せます（main にいるときに操作します）。'],
 dnd:'pr',
 quiz:[{q:'プルリクエストとは？',o:['「この変更を本流に入れていいですか？」というお願い','ファイルを強く引っぱって壊すこと','迷惑メールの設定','パスワードの再発行'],x:'プルリクエスト（PR）は、変更を取り込んでもらうためのお願いと確認の場所です。'},
+{q:'PR の画面で「base: main ← compare: add-profile」。これはどういう意味？',o:['add-profile の変更を main に入れる','main の変更を add-profile に入れる','2つのブランチを両方消す','main の名前を add-profile に変える'],x:'矢印の向きのとおり、compare（作業した枝）の変更を base（入れる先）に入れます。'},
+{q:'PR で「ここを直して」と言われました。どうする？',o:['同じブランチで直してコミット → Push する','PR を閉じて、最初から作り直す','main で直して Push する','GitHub のアカウントを作り直す'],x:'同じブランチに Push すれば、PR に自動で追加されます。作り直しは不要です。'},
 {q:'GitHub でマージを確定する操作は？',o:['Merge pull request → Confirm merge','Close pull request','Delete repository','Sign out'],x:'Merge pull request を押し、Confirm merge で確定します。Close はマージせずに閉じてしまうので注意。'},
 {q:'マージのあと、パソコンの main を最新にするには？',o:['main に切り替えて Fetch origin → Pull origin','何もしなくても自動で入る','Discard changes を押す','ブランチを作り直す'],x:'マージは GitHub 上で起きたので、パソコンには Pull で取り込みます。'}]},
 
-{id:'ch8',t:'困ったときの対処',sub:'よくあるトラブルと直し方',sc:null,
+{id:'ch8',col:'#4f6470',t:'困ったときの対処',sub:'よくあるトラブルと直し方',sc:'T',
 intro:'困ったときも、あわてなくて大丈夫。Git は記録を残すしくみなので、ほとんどのことは元に戻せます。よくある場面ごとに、落ち着いて対処する方法をまとめました。',
 faq:[
 ['直前のコミットを取り消したい',`<b>まだ Push していないとき：</b>コミット直後なら、左下に ${E('Undo')}（元に戻す）ボタンが出ています。押すとコミット前の状態に戻ります（書いた内容は Changes に残ります）。<br><b>もう Push したとき：</b>${E('History')} タブで、そのコミットを右クリック → ${E('Revert changes in commit')}（このコミットを打ち消す）。「打ち消すためのコミット」が新しく作られるので、そのあと Push origin します。`],

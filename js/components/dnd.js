@@ -17,8 +17,8 @@ function dnd(box,key){
     const slots=`<ol class="slots" aria-label="あなたの答え">${place.map((c,i)=>`<li class="slot${res(c,i)}" data-i="${i}"><span class="sl${isMatch?' enl':''}${sc?' num':''}">${lab(i)}</span>${c===null?`<span class="ph">${ph(i)}</span>`:chipH(c)}</li>`).join('')}</ol>`;
     const pane=`<div class="pane"><p class="pl">選択肢${bank.length?`（のこり ${bank.length}）<span class="sw">横にスライド →</span>`:''}</p><div class="bank" aria-label="選択肢">${bank.length?bank.map(chipH).join(''):'<span class="ph">すべて置きました。「答え合わせ」を押しましょう。</span>'}</div>
     <div class="snav"><button type="button" class="sbtn pri" data-x="check">答え合わせ</button><button type="button" class="sbtn" data-x="reset">やり直す</button><button type="button" class="sbtn" data-x="ans">正解を見る</button></div></div>`;
-    box.innerHTML=`<h3>${ex.t}</h3><p class="exd">${ex.d}</p><p class="hint">${sc?'選択肢を、画面見本の <b class="dzk">①〜'+NUM[ns-1]+'</b>（赤い点線の場所）か、答え欄にドロップします。':'選択肢をつかんで枠へドロップ。'}「選択肢をタップ → 置き場所をタップ」でも置けます。置いた選択肢をタップすると戻ります。</p>
-    ${sc?`<div class="dndg scene"><div class="scr" aria-label="画面見本">${sc}</div>${slots}${pane}</div>`:`<div class="dndg">${slots}${pane}</div>`}
+    box.innerHTML=`<h3>${ex.t}</h3><p class="exd">${ex.d}</p><p class="hint">${sc?'選択肢を、画面見本の <b class="dzk">①〜'+NUM[ns-1]+'</b>（赤い点線）か答え欄へドロップ。':'選択肢をつかんで枠へドロップ。'}タップ → 置き場所をタップでもOK。置いた選択肢をタップすると戻ります。</p>
+    ${sc?`<div class="dndg scene"><div class="scrw"><button type="button" class="mzb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>拡大して見る</button><div class="scr mzoom" aria-label="画面見本">${sc}</div></div>${slots}${pane}</div>`:`<div class="dndg">${slots}${pane}</div>`}
     ${checked?`<p class="res ${okAll?'ok':'ng'}">${okAll?'正解です！よくできました。':'赤い所がちがっています。もう一度考えてみましょう。'}</p><p>${ex.x}</p>`:''}`;
     // 画面見本のドロップ先に、置いた・正解・まちがいの印をつける
     box.querySelectorAll('.dz').forEach(z=>{const i=+z.dataset.i,c=place[i];z.classList.toggle('filled',c!==null);if(checked){z.classList.add(c!==null&&ex.chips[c][1]===i?'good':'bad')}})};
