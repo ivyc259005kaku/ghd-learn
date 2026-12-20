@@ -68,3 +68,7 @@ h1,h2,h3,.cc b{word-break:auto-phrase}
 /* 画面幅による調整 */
 @media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top .logo span{font-size:14px}.mb span{display:none}.mb{padding:6px 12px}}
+
+/* 「GitHub Desktop」と「GitHub」は太字にする。util.js の markNames() が付ける */
+.gd,.gh{font-weight:700}
+.gd{white-space:nowrap}

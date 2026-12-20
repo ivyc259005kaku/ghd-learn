@@ -1,9 +1,11 @@
 /* ==========================================================
-   dnd.js — 並べる練習（ドラッグ＆ドロップ）
-   dnd(入れる場所, 練習キー)。練習に scene があると、画面見本の上のドロップ先（.dz）にも置ける。マウス・指どちらでもドラッグでき、タップ→タップでも置ける
+   dnd.js — 操作の練習（ドラッグ＆ドロップ）
+   dnd(入れる場所, 練習キー)。練習に scene があるときは、spot.js の spotQuiz()（場所をクリックして答える形式）を使う。マウス・指どちらでもドラッグでき、タップ→タップでも置ける
    ========================================================== */
 function dnd(box,key){
-  const ex=DND[key];const isMatch=!!ex.labels;const ns=isMatch?ex.labels.length:ex.slots;
+  const ex=DND[key];
+  if(ex.scene)return spotQuiz(box,ex);   // 画面見本つきの練習は「1問ずつ、場所をクリック」で答える（spot.js）
+  const isMatch=!!ex.labels;const ns=isMatch?ex.labels.length:ex.slots;
   let order=shuffle(ex.chips.map((_,i)=>i)),place=Array(ns).fill(null),sel=null,checked=false;
   const where=c=>place.indexOf(c);
   const chipH=c=>`<button type="button" class="chip${sel===c?' sel':''}" data-c="${c}">${ex.chips[c][0]}</button>`;

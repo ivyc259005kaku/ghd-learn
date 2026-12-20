@@ -2,12 +2,17 @@
    magnifier.css — 見本の拡大鏡と「拡大して見る」
    ========================================================== */
 .mockw,.scrw{position:relative}
-.mockw{padding-top:22px}
-.mockw>.mzb{top:-8px}
+.mockw{padding-top:50px}
+.mockw>.mzb{top:0}
+/* 見本の上の「赤い枠＝押す場所」 */
+.mtag{position:absolute;top:0;left:0;right:11em;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+.mtag i{width:22px;height:14px;border:3px solid #e5533a;border-radius:4px;flex:none}
+.mtag small{font-weight:500;color:var(--mute);font-size:13px;display:none}
+html.lens-on .mtag small{display:inline}   /* 拡大鏡がオンのときだけ「マウスを乗せると…」を出す */
 .mzb{position:absolute;top:-16px;right:10px;z-index:7;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:20px;border:2px solid var(--g);background:var(--card);color:var(--g);font-size:15px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .mzb:hover{background:var(--g);color:var(--bg)}
 .mzoom{cursor:zoom-in}
-.scr.mzoom{cursor:default}   /* 並べる練習ではドラッグのじゃまをしない */
+.scr.mzoom{cursor:default}   /* 操作の練習ではクリックやドラッグのじゃまをしない */
 /* 拡大鏡 */
 .lens{position:fixed;z-index:300;width:440px;height:270px;overflow:hidden;border-radius:18px;border:3px solid var(--g);background:var(--soft);box-shadow:0 14px 36px rgba(0,0,0,.32);pointer-events:none}
 .lens[hidden]{display:none}

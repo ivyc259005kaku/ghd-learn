@@ -39,7 +39,7 @@ function home(){
       <b>${c.t}</b><span class="cs">${c.sub}</span>
       ${st.done[c.id]?'<span class="tag done">✓ 学習済み</span>':i===ni?'<span class="tag next">つぎはここ</span>':''}</a>`).join('')}</div>
     <div class="hlinks">
-      <a class="hl1" href="#practice"><b>並べる練習</b><span>画面の上に操作をドロップ</span></a>
+      <a class="hl1" href="#practice"><b>操作の練習</b><span>画面のどこを押すか答える</span></a>
       <a class="hl1" href="#test"><b>まとめテスト</b><span>ランダム10問${st.best.test!=null?`・最高 ${st.best.test} 点`:''}</span></a>
       <a class="hl1" href="#words"><b>ことば辞典</b><span>英語のボタン名と意味</span></a>
     </div>
@@ -56,7 +56,7 @@ function chapter(idx,start){
   (c.steps||[]).forEach((_,i)=>S.push({k:'step',i,t:`手順 ${i+1} / ${c.steps.length}`}));
   if(c.faq)S.push({k:'faq',t:'こんなときは'});
   S.push({k:'tips',t:'ポイント'});
-  if(c.dnd)S.push({k:'dnd',t:'並べる練習'});
+  if(c.dnd)S.push({k:'dnd',t:'操作の練習'});
   S.push({k:'quiz',t:'確認クイズ'});
   let j=Math.min(Math.max(start||0,0),S.length-1),pl=null;
 
@@ -66,14 +66,15 @@ function chapter(idx,start){
   <nav class="chnav" aria-label="ページ送り"><button type="button" class="nbtn" id="pv"></button><span class="ninfo" id="ni"></span><button type="button" class="nbtn pri" id="nx"></button></nav></div>`;
   const body=document.getElementById('chb'),pv=document.getElementById('pv'),nx=document.getElementById('nx');
 
-  const pvLabel=()=>j>0?'← 戻る':idx>0?'← 前の章':'← 目次';
+  // 「戻る」の名前は2つだけ：章の最初の画面は「← 目次へ」、それ以外は「← 戻る」
+  const pvLabel=()=>j>0?'← 戻る':'← 目次へ';
   const nxLabel=()=>j<S.length-1?'次へ →':idx<CH.length-1?`第${idx+2}章へ →`:'まとめテストへ →';
   const render=(fromEnd)=>{
     const s=S[j];pl=null;timers.forEach(clearInterval);timers=[];
     let h='';
-    if(s.k==='intro')h=`<h1>${c.t}</h1><p class="lead">${c.intro}</p>
+    if(s.k==='intro')h=`<h1>${c.t}</h1><p class="lead">${c.intro}</p>${c.note?`<p class="note">${c.note}</p>`:''}
       ${c.words?`<h3>この章のことば</h3><div class="words">${c.words.map(w=>`<div class="word"><b>${w[0]}</b><i>${w[1]}</i><p>${w[2]}</p></div>`).join('')}</div>`:''}
-      <p class="hint" style="margin-top:18px">「次へ →」で1画面ずつ進みます。キーボードの → ← キーでも進めます。</p>`;
+      <p class="hint" style="margin-top:18px">下の「次へ →」で、1画面ずつ進みます。</p>`;
     if(s.k==='anim')h=player(c.sc,true);
     if(s.k==='step')h=stepView(c.steps[s.i],s.i,c.steps.length);
     if(s.k==='faq')h=`<h2>こんなときは</h2><p>見出しを押すと、直し方が開きます。</p><div class="faqs">${c.faq.map(f=>`<details class="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('')}</div>`;
@@ -84,22 +85,22 @@ function chapter(idx,start){
     body.innerHTML=`<div class="in">${h}</div>`;body.scrollTop=0;
     if(s.k==='anim'){
       pl=initPlayer(body.querySelector('.player'),fromEnd?99:1,!fromEnd);
-      // アニメの画面では「戻る」「次へ」を「最初から」「自動で再生」のすぐ下に出す
-      body.querySelector('.player .ctl').insertAdjacentHTML('afterend',`<div class="pnav"><button type="button" class="nbtn" data-p="prev">${pvLabel()}</button><button type="button" class="nbtn pri" data-p="next">${nxLabel()}</button></div>`);
-      body.querySelector('[data-p=prev]').onclick=()=>prev();body.querySelector('[data-p=next]').onclick=()=>next();
+      // 「アニメをとばす」：場面を1つずつ進めずに、次の画面（この章について）へ
+      body.querySelector('.player .ctl').insertAdjacentHTML('beforeend',`<button type="button" class="skip" data-p="skip">アニメをとばす →</button>`);
+      body.querySelector('[data-p=skip]').onclick=()=>{pl=null;j++;render()};
     }
-    app.querySelector('.chnav').classList.toggle('in-anim',s.k==='anim');
     if(s.k==='dnd')dnd(document.getElementById('dnd'),c.dnd);
     if(s.k==='quiz')quiz(document.getElementById('qz'),c.quiz,c.id);
     // 下のボタンと進み具合
     pv.textContent=pvLabel();nx.textContent=nxLabel();
-    document.getElementById('ni').textContent=`${j+1} / ${S.length}　${s.t}`;
+    // 下の帯の番号は「この章の何画面目か」の1つだけにする（場面や手順の番号と混ざらないように）
+    document.getElementById('ni').innerHTML=`この章 <b>${j+1} / ${S.length}</b>`;
     app.querySelector('.prog i').style.width=((j+1)/S.length*100)+'%';
     try{history.replaceState(null,'',`#${c.id}${j?'-'+(j+1):''}`)}catch(e){}
     fit();
   };
   const next=()=>{if(pl&&pl.next())return;if(j<S.length-1){j++;render()}else location.hash=idx<CH.length-1?CH[idx+1].id:'test'};
-  const prev=()=>{if(pl&&pl.prev())return;if(j>0){j--;render(true)}else location.hash=idx>0?CH[idx-1].id:'home'};
+  const prev=()=>{if(pl&&pl.prev())return;if(j>0){j--;render(true)}else location.hash='home'};
   nx.onclick=next;pv.onclick=prev;pager={next,prev};
   // 画面に入りきらないときは、見本の部分だけを縮めてスクロールをなくす（PC向け）
   //   set(倍率) で縮め、size() で今の高さを測る。min より小さくはしない（読めなくなるため）
@@ -117,7 +118,7 @@ function chapter(idx,start){
   render();
 }
 function practice(){
-  app.innerHTML=`<section class="band"><div class="in"><h1>並べる練習</h1><p class="lead">選択肢を枠の中へドラッグ＆ドロップして、正しい順番に並べます。体で覚えるのがいちばんの近道です。</p>${Object.keys(DND).map(k=>`<div class="ex" data-d="${k}"></div>`).join('')}</div></section>`;
+  app.innerHTML=`<section class="band"><div class="in"><h1>操作の練習</h1><p class="lead">画面見本を見ながら、操作する場所を答えます。手を動かして覚えるのがいちばんの近道です。</p>${Object.keys(DND).map(k=>`<div class="ex" data-d="${k}"></div>`).join('')}</div></section>`;
   app.querySelectorAll('[data-d]').forEach(b=>dnd(b,b.dataset.d));
 }
 function test(){

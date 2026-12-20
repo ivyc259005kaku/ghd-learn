@@ -1,0 +1,39 @@
+/* ==========================================================
+   big.css — 「文字を大きく」を押したとき（<html class="big">）の文字の大きさ
+   文字の大きさを個別に決めている部品は、ページ全体の文字を大きくしても変わらない。
+   そのため、ここで1つずつ、ふだんより約2〜3px大きくする。いちばん最後に読み込む。
+   画面の見本（mock）は本物の画面に似せるため、大きくしない（「拡大して見る」で見られる）
+   ========================================================== */
+/* 共通 */
+html.big .menu .nv{font-size:20px}
+html.big .foot{font-size:17px}
+html.big .lead,html.big .chbody .lead{font-size:22px}
+html.big .hint{font-size:18px}
+html.big .note,html.big .chbody .note{font-size:20px}
+html.big .word b{font-size:22px}html.big .word i{font-size:17px}html.big .word p{font-size:19px}
+html.big .btn,html.big .hp .btn{font-size:20px}
+/* 目次（ホーム） */
+html.big .hhero p{font-size:20px}
+html.big .hpl{font-size:17px}html.big .hpl b{font-size:20px}
+html.big .hh small,html.big .lgd{font-size:17px}
+html.big .cgrid .ccard b{font-size:21px}
+html.big .cgrid .cs{font-size:16px}
+html.big .cgrid .tag{font-size:16px}
+html.big .hl1 b{font-size:20px}html.big .hl1 span{font-size:16px}
+/* 章のページ */
+html.big .chbar .kick{font-size:17px}html.big .chbar b{font-size:18px}
+html.big .nbtn{font-size:20px}html.big .ninfo{font-size:17px}
+html.big .sn{font-size:18px}
+html.big .mtag{font-size:17px}html.big .mtag small{font-size:15px}
+html.big .ctl button,html.big .sbtn{font-size:19px}
+html.big .h2s{font-size:17px}
+html.big .stage svg text{font-size:20px}html.big .stage .ts{font-size:17px}
+/* クイズ・操作の練習 */
+html.big .sqq,html.big .sop{font-size:22px}html.big .sfh{font-size:17px}html.big .sq .qb{font-size:17px}
+html.big .qn,html.big .qb{font-size:18px}
+html.big .ol{font-size:19px}
+html.big .fb{font-size:20px}html.big .fb b{font-size:23px}
+html.big .pl,html.big .pane .sbtn{font-size:18px}
+html.big .slot .sl,html.big .slot .ph{font-size:17px}
+/* スマホ：下の帯のボタンは、横に並びきるよう少しだけ大きくする */
+@media(max-width:600px){html.big .nbtn{font-size:18px}html.big .ninfo{font-size:15px}html.big .chbar b{font-size:16px}}

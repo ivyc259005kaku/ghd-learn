@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GitHub Desktop やさしい教室</title>
+<!-- サイトのアイコン（ファビコン）。ロゴと同じ絵。ないとブラウザが favicon.ico を探して 404 エラーになる -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Cpath d=%22M8 28V6M8 18c0-5 5-6 9-6h4%22 fill=%22none%22 stroke=%22%2313241d%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%228%22 cy=%2228%22 r=%224%22 fill=%22%231d6b47%22/%3E%3Ccircle cx=%228%22 cy=%226%22 r=%224%22 fill=%22%231d6b47%22/%3E%3Ccircle cx=%2225%22 cy=%2212%22 r=%224%22 fill=%22%23d4472a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
@@ -15,6 +17,7 @@
 <link rel="stylesheet" href="css/chapter.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/magnifier.css">
+<link rel="stylesheet" href="css/big.css">
 </head>
 <body>
 <header class="top">
@@ -22,10 +25,11 @@
   <button id="mb" class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>メニュー</span></button>
   <nav id="menu" class="menu" hidden>
     <a class="nv" href="#home" data-nav="home">目次</a>
-    <a class="nv" href="#practice" data-nav="practice">並べる練習</a>
+    <a class="nv" href="#practice" data-nav="practice">操作の練習</a>
     <a class="nv" href="#test" data-nav="test">まとめテスト</a>
     <a class="nv" href="#words" data-nav="words">ことば辞典</a>
     <button id="fs" class="nv" type="button" aria-pressed="false">文字を大きく</button>
+    <button id="ln" class="nv" type="button" aria-pressed="false" hidden>拡大鏡をオンにする</button>
   </nav>
 </header>
 <main id="app"></main>
@@ -42,6 +46,7 @@
 <script src="js/components/player.js"></script>
 <script src="js/components/stepper.js"></script>
 <script src="js/components/dnd.js"></script>
+<script src="js/components/spot.js"></script>
 <script src="js/components/quiz.js"></script>
 <script src="js/components/magnifier.js"></script>
 <script src="js/pages.js"></script>
