@@ -76,17 +76,24 @@ html.big .chip{font-size:18px}
 .slot:has(.enl){grid-template-columns:minmax(0,1fr)}}
 
 
-/* ---------- 場所をさがす練習（spot.js）：上に問題、下に画面見本 ---------- */
-.spot{display:grid;gap:14px}
-.sq{background:var(--soft);border-radius:14px;padding:12px 16px;border-left:6px solid var(--g)}
-.sq .qb{display:inline-block;background:var(--g);color:var(--bg);border-radius:20px;padding:0 12px;font-weight:700;font-size:15px;margin:0 0 4px}
-.sqq{font-weight:700;font-size:19px;margin:0}
-.sop{display:inline-block;margin:6px 0 0;background:var(--card);border:2px solid var(--g);border-radius:12px;padding:4px 14px;font-weight:700;font-size:19px}
-.sfh{margin:8px 0 0;color:var(--mute);font-size:15px}
-.sfb{margin:8px 0 0;font-weight:700}.sfb.ok{color:var(--ok);font-size:20px}.sfb.ng{color:var(--ng)}
-.sq .snav{margin-top:8px}.sqx{margin:6px 0 0}
-/* 答えの候補（点線）。番号は出さない（順番の答えがわかってしまうため） */
-.spotscr .dz{outline:2px dashed #2f6fd6;outline-offset:3px;cursor:pointer}
+/* ---------- 場所をさがす練習（spot.js）：上に問題、下に画面見本 ----------
+   問題の部分は「濃い緑＋黄色」にして、画面見本や選択肢のボタンと見分けられるようにする。
+   黄色（--qy）は「問題」の色。答えの候補の点線も同じ黄色にして、「黄色の問題 → 黄色の点線から選ぶ」とつなげる */
+.spot{display:grid;gap:14px;--qy:#f2b84b;--qyd:#d99a1e}
+.sq{position:relative;background:#17573a;color:#fff;border-radius:18px;padding:12px 16px 12px 76px}
+.sq::before{content:"？";position:absolute;left:16px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--qy);color:#17573a;font:700 26px/44px sans-serif;text-align:center}
+.sq .qb{display:inline-block;background:var(--qy);color:#17573a;border-radius:20px;padding:0 12px;font-weight:700;font-size:15px;margin:0 0 4px}
+.sqq{font-weight:700;font-size:19px;margin:0;color:#fff}
+/* 操作の文：枠で囲むとボタンに見えるので、明るい帯＋「操作」のラベルにする */
+.sop{display:block;margin:6px 0 0;background:rgba(255,255,255,.14);border-left:5px solid var(--qy);border-radius:4px;padding:4px 12px;font-weight:700;font-size:20px;color:#fff}
+.sop::before{content:"操作　";color:var(--qy);font-size:15px}
+.sfh{margin:8px 0 0;color:#d7ebdf;font-size:15px}
+.sfb{margin:8px 0 0;font-weight:700}.sfb.ok{color:var(--qy);font-size:20px}.sfb.ng{color:#ffc2b8}
+.sq .snav{margin-top:8px}.sqx{margin:6px 0 0;color:#fff}
+.sq .sbtn.pri{background:var(--qy);border-color:var(--qy);color:#17573a}
+.sq b{color:var(--qy)}
+/* 答えの候補（点線）。問題と同じ黄色。白い見本の上でも見えるよう、少し濃い黄色で太めにする。番号は出さない（順番の答えがわかってしまうため） */
+.spotscr .dz{outline:3px dashed var(--qyd);outline-offset:3px;cursor:pointer}
 .spotscr .dz::before{display:none}
 .spotscr .dz:hover,.spotscr .dz:focus-visible{outline:3px solid #1d6b47;background-color:rgba(29,107,71,.12)}
 .spotscr .dz.miss{outline:3px solid #c0392b;background-color:rgba(192,57,43,.14)}
@@ -101,4 +108,5 @@ html.big .chip{font-size:18px}
   .sq{position:sticky;top:62px;z-index:8;box-shadow:0 6px 14px rgba(0,0,0,.12)}
   .chbody .sq{top:0}
   .sqq{font-size:17px}.sop{font-size:17px;margin-top:4px}.sfh{display:none}
+  .sq{padding-left:58px}.sq::before{left:12px;top:12px;width:36px;height:36px;font-size:21px;line-height:36px}
 }
