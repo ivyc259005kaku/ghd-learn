@@ -7,13 +7,14 @@ const NUM=['①','②','③','④','⑤','⑥','⑦','⑧'];
 /** ドロップ先の印（操作の練習の画面見本用）。
     class="…${Z(0)}" のように class の最後に書くと、class="… dz" data-i="0" data-n="①" になる */
 const Z=i=>` dz" data-i="${i}" data-n="${NUM[i]}`;
-/** 見本の部品に付けるクラス。hl＝赤く光らせる、dz:{部品id:番号}＝ドロップ先にする */
+/** メニューの項目は menu:{…,dz:{項目の番号:ドロップ先の番号}} で選べるようにできる。
+    見本の部品に付けるクラス。hl＝赤く光らせる、dz:{部品id:番号}＝ドロップ先にする */
 const cls=(s,id)=>id===undefined?'':(s.hl===id?' hl':'')+(s.dz&&s.dz[id]!==undefined?Z(s.dz[id]):'');
 function win(s){
   const menus=['File','Edit','View','Repository','Branch','Help'];
   const mb=menus.map(m=>{
     const open=s.menu&&s.menu.name===m;
-    const dd=open?`<div class="mdd">${s.menu.items.map((it,i)=>it==='-'?'<div class="sep"></div>':`<div class="${s.menu.hl===i?'hl':''}">${it}</div>`).join('')}</div>`:'';
+    const dd=open?`<div class="mdd">${s.menu.items.map((it,i)=>it==='-'?'<div class="sep"></div>':`<div class="${s.menu.hl===i?'hl':''}${s.menu.dz&&s.menu.dz[i]!==undefined?Z(s.menu.dz[i]):''}">${it}</div>`).join('')}</div>`:'';
     return `<span class="mm${open?' open':''}">${m}${dd}</span>`}).join('');
   const ch=s.ch||[];
   const left=s.tab==='history'

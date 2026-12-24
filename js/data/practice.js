@@ -15,10 +15,20 @@ scene:()=>`<div class="scn g2">
   ${web('https://desktop.github.com','<h4>GitHub Desktop</h4><span class="gb'+Z(2)+'" style="background:#6e40c9">Download for Windows</span>')}
   ${dlg({title:'Welcome to GitHub Desktop',rows:[{info:'GitHub Desktop is a seamless way to contribute to projects on GitHub.'}],cancel:false,btn:'Sign in to GitHub.com',dz:{ok:3}})}
   <div class="full">${dlg({title:'Configure Git',rows:[{l:'Name',v:'Yamada Hanako'},{l:'Email',v:'yamada@example.com'}],cancel:false,btn:'Finish',dz:{ok:4}})}</div></div>`,x:'登録 → 確認コード → アプリを入れる → サインイン（許可）→ 名前とメールの確認、の順です。'},
-commit:{t:'変更を記録して送る順番',d:'ファイルを書き変えてから GitHub に届くまでの操作を、順番に聞きます。',slots:5,chips:[['ファイルを書き変えて、保存する（Ctrl+S）',0],['「Changes」タブで、変わったファイルを確かめる',1],['「Summary」欄に、何をしたかを書く',2],['「Commit to main」を押す',3],['「Push origin」を押して GitHub へ送る',4],['「Discard changes」を押す',-1]],
+repo:{t:'リポジトリを作る順番',d:'パソコンに箱（リポジトリ）を作って、GitHub にも公開するまでの操作を、順番に聞きます。',slots:5,chips:[['「File」メニューの「New repository…」を選ぶ',0],['「Name」欄に、箱の名前を入れる',1],['「Initialize this repository with a README」にチェックを入れる',2],['「Create repository」を押す',3],['画面上の右側の「Publish repository」を押す',4],['「Clone repository…」を選ぶ',-1]],
+scene:()=>`<div class="scn">
+  ${win({menu:{name:'File',items:['New repository…　Ctrl+N','Add local repository…','Clone repository…','-','Options…'],dz:{0:0}},repo:'（まだ箱がありません）'})}
+  ${dlg({title:'Create a new repository',rows:[{l:'Name',v:'my-first-repo',id:'name'},{l:'Description',v:'はじめての練習'},{l:'Local path',v:'C:\\Users\\yamada\\Documents\\GitHub',btn:'Choose…'},{chk:'Initialize this repository with a README',on:1,id:'readme'},{l:'Git ignore',v:'None'},{l:'License',v:'None'}],btn:'Create repository',dz:{name:1,readme:2,ok:3}})}
+  ${win({act:'Publish repository',sub:'Publish this repository to GitHub',dz:{act:4}})}</div>`,x:'File → New repository → 名前 → README にチェック → Create repository → Publish repository。最後の Publish で、GitHub にも同じ箱ができます。'},
+commit:{t:'変更を記録して送る順番',d:'ファイルを書き変えてから GitHub に届くまでの操作を、順番に聞きます。',slots:5,chips:[['メモ帳で「README.md」に1行書き足す（書いたら Ctrl+S で保存）',0],['「Changes」タブで、変わったファイルを確かめる',1],['「Summary」欄に、何をしたかを書く',2],['「Commit to main」を押す',3],['「Push origin」を押して GitHub へ送る',4],['「Discard changes」を押す',-1]],
 scene:()=>`<div class="scn">
   <div class="ed"><div class="wbar"><span class="url">README.md - メモ帳</span></div><div class="wb"># my-first-repo<br>はじめての練習<br><span class="nl${Z(0)}">はじめまして。山田です。</span></div></div>
   ${win({ch:['README.md'],diff:[' # my-first-repo',' はじめての練習','+はじめまして。山田です。'],act:'Push origin ↑1',sub:'Last fetched just now',dz:{files:1,sum:2,commit:3,act:4}})}</div>`,x:'保存 → 確認 → Summary → Commit → Push。Discard changes は変更を捨てるボタンなので、ここでは使いません。'},
+sync:{t:'受け取ってから送る順番',d:'仲間が GitHub に送った記録を受け取り、そのあと自分の記録を送るまでの操作を、順番に聞きます。',slots:4,chips:[['作業を始める前に「Fetch origin」を押す',0],['ボタンが「Pull origin ↓1」に変わったら押す',1],['「History」タブで、取りこんだ記録を確かめる',2],['自分のコミットができたら「Push origin ↑1」を押す',3],['「Discard changes」を押す',-1]],
+scene:()=>`<div class="scn g2">
+  ${win({act:'Fetch origin',sub:'Last fetched 2 days ago',dz:{act:0}})}
+  ${win({act:'Pull origin ↓1',sub:'Last fetched just now',dz:{act:1}})}
+  <div class="full">${win({tab:'history',hist:['自己紹介を追加','READMEを更新（仲間）','Initial commit'],diff:['+はじめまして。山田です。'],act:'Push origin ↑1',sub:'Last fetched just now',dz:{tabH:2,act:3}})}</div></div>`,x:'Fetch（見に行く）→ Pull（取りこむ）→ History で確かめる → Push（送る）。先に受け取ってから送ると、ぶつかり（コンフリクト）を防ぎやすくなります。'},
 branch:{t:'ブランチを作る順番',d:'新しいブランチ add-profile を作って GitHub にも載せるまでの操作を、順番に聞きます。',slots:5,chips:[['画面上のまん中「Current branch」をクリック',0],['「New branch」ボタンを押す',1],['「Name」に add-profile と入力する',2],['「Create branch」を押す',3],['「Publish branch」を押して GitHub にも載せる',4],['「Repository」メニューの「Remove…」を選ぶ',-1],['「Discard all changes」を押す',-1]],
 scene:()=>`<div class="scn">
   ${win({brMenu:1,act:'Publish branch',sub:'Publish this branch to GitHub',dz:{branch:0,newbr:1,act:4}})}

@@ -54,43 +54,59 @@ B:{caps:[
 "GitHub Desktop の「Changes」に、変わったファイルが自動で出ます。",
 "「Summary」欄に、何をしたかを短く書きます。例：「自己紹介を追加」",
 "「Commit to main」を押すと、今の状態が記録されます。これがコミットです。",
-"コミットするたびに、セーブポイントが増えます。いつでも前の状態を見返せます。"
+"コミットした記録は、まだパソコンの中だけにあります。GitHub には届いていません。送るのは、次の章の「Push」です。"
 ],
 svg:`<g data-s="1"><rect x="20" y="24" width="170" height="226" rx="8" class="wf k"/><text x="34" y="52" class="ts tb" style="fill:#1f2328">README.md</text><rect x="34" y="70" width="130" height="10" rx="3" class="gr"/><rect x="34" y="92" width="110" height="10" rx="3" class="gr"/><rect x="34" y="114" width="140" height="10" rx="3" class="gr"/><rect x="30" y="136" width="150" height="24" rx="4" style="fill:#c8f0d3"/><text x="38" y="154" class="ts" style="fill:#1a7f37">+ はじめまして</text></g>
 <g data-s="2"><rect x="214" y="24" width="190" height="104" rx="8" class="pf k"/><text x="228" y="52" class="ts tb">Changes 1</text><rect x="228" y="70" width="18" height="18" rx="3" class="bf"/><path d="M232 79l4 4l7-8" fill="none" stroke="#fff" stroke-width="2.5"/><text x="254" y="85" class="ts">README.md</text></g>
 <g data-s="3"><rect x="214" y="140" width="190" height="34" rx="6" class="wf k"/><text x="224" y="163" class="ts" style="fill:#1f2328">自己紹介を追加</text><rect x="214" y="184" width="190" height="40" rx="8" class="bf"/><text x="309" y="210" text-anchor="middle" class="ts tw tb">Commit to main</text></g>
 <rect x="208" y="178" width="202" height="52" rx="12" fill="none" stroke="var(--c)" stroke-width="4" data-s="4" data-e="4"/>
-<g data-s="4"><path d="M432 150H624" class="ln"/><circle cx="468" cy="150" r="15" class="gf"/><text x="468" y="190" text-anchor="middle" class="ts">自己紹介を追加</text><text x="528" y="100" text-anchor="middle" class="ts tm">記録の線（履歴）</text></g>
-<g data-s="5"><circle cx="578" cy="150" r="15" class="cf"/><text x="578" y="226" text-anchor="middle" class="ts">写真を追加</text><path d="M578 170v36" class="dash"/></g>`},
+<g data-s="4"><g transform="translate(441 54) scale(.16)">${pc(0,0)}</g><text x="453" y="94" text-anchor="middle" class="ts tb">パソコン</text>
+<g transform="translate(452 194) scale(.24)">${cloud(0,0)}</g><text x="453" y="232" text-anchor="middle" class="ts tb">GitHub</text>
+<path d="M496 70H630" class="lg"/><circle cx="520" cy="70" r="13" class="gf"/><circle cx="580" cy="70" r="13" class="cf"/><text x="580" y="108" text-anchor="middle" class="ts">自己紹介を追加</text>
+<path d="M496 200H630" class="lg"/><circle cx="520" cy="200" r="13" class="gf"/><path d="M425 140H632" stroke="#aab8b0" stroke-width="1.5" stroke-dasharray="6 6"/></g>
+<g data-s="5"><circle cx="580" cy="200" r="13" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="5 4"/><text x="568" y="244" text-anchor="middle" class="ts tc">まだ届いていない</text></g>`},
 C:{caps:[
-"上の線は GitHub（倉庫）、下の線はあなたのパソコンです。赤い丸は、まだ送っていない記録です。",
-"「Push origin」を押すと、記録が倉庫へ送られます。",
-"送れました。倉庫とパソコンが同じになりました。",
-"仲間が、倉庫へ新しい記録（青）を送りました。あなたのパソコンには、まだありません。",
+"上がパソコン、下が GitHub です。赤い丸は、パソコンにだけある「まだ送っていない記録」です。",
+"「Push origin」を押すと、記録が GitHub へ送られます。",
+"送れました。パソコンと GitHub が同じ形になりました。",
+"仲間が、GitHub へ新しい記録（青）を送りました。あなたのパソコンには、まだありません。",
 "「Fetch origin」で見に行くと、ボタンが「Pull origin ↓1」に変わります。",
 "「Pull origin」を押すと、仲間の記録があなたのパソコンにも入ります。"
 ],
-svg:MK+`<g data-s="1"><text x="20" y="44" class="tb ts">GitHub（倉庫）</text><path d="M60 74H610" class="ln"/><circle cx="110" cy="74" r="13" class="gf"/><circle cx="200" cy="74" r="13" class="gf"/>
-<text x="20" y="186" class="tb ts">あなたのパソコン</text><path d="M60 214H610" class="ln"/><circle cx="110" cy="214" r="13" class="gf"/><circle cx="200" cy="214" r="13" class="gf"/><circle cx="300" cy="214" r="13" class="cf"/><text x="300" y="256" text-anchor="middle" class="ts tc">まだ送っていない</text></g>
-<g data-s="2" style="color:var(--c)"><path d="M300 196V100" class="lc draw" data-s="2" marker-end="url(#arC)"/><text x="316" y="150" class="ts tc">Push origin</text></g>
-<g data-s="2" data-at="3:translate(0,-140px)"><circle cx="300" cy="214" r="13" class="cf"/></g>
-<g data-s="4"><circle cx="400" cy="74" r="13" class="bf"/><text x="400" y="44" text-anchor="middle" class="ts">仲間の記録</text></g>
-<g data-s="5" data-e="5"><rect x="440" y="160" width="150" height="34" rx="17" class="bf"/><text x="515" y="183" text-anchor="middle" class="ts tw tb">Pull origin ↓1</text></g>
-<g data-s="6" style="color:#2f6fd6"><path d="M420 92V194" fill="none" stroke="#2f6fd6" stroke-width="6" class="draw" data-s="6" marker-end="url(#arB)"/><text x="436" y="150" class="ts" style="fill:#2f6fd6;font-weight:700">Pull origin</text></g>
-<g data-s="6" data-at="6:translate(0,140px)"><circle cx="400" cy="74" r="13" class="bf"/></g>`},
+svg:`<g data-s="1"><path d="M10 178H630" stroke="#aab8b0" stroke-width="1.5" stroke-dasharray="6 6"/>
+<g transform="translate(34 92) scale(.2)">${pc(0,0)}</g><text x="49" y="146" text-anchor="middle" class="ts tb">パソコン</text>
+<g transform="translate(46 228) scale(.3)">${cloud(0,0)}</g><text x="49" y="268" text-anchor="middle" class="ts tb">GitHub</text>
+<path d="M100 120H620" class="lg"/><circle cx="160" cy="120" r="13" class="gf"/><circle cx="230" cy="120" r="13" class="gf"/><circle cx="300" cy="120" r="13" class="cf"/>
+<path d="M100 250H620" class="lg"/><circle cx="160" cy="250" r="13" class="gf"/><circle cx="230" cy="250" r="13" class="gf"/></g>
+<text x="300" y="92" text-anchor="middle" class="ts tc" data-s="1" data-e="2">まだ送っていない</text>
+<g data-s="2"><path d="M300 136V222" class="lc draw" data-s="2"/><polygon points="288,220 312,220 300,238" class="cf"/><text x="314" y="196" class="ts tc">Push origin</text></g>
+<g data-s="2" data-at="3:translate(0,130px)"><circle cx="300" cy="120" r="13" class="cf"/></g>
+<g data-s="4"><circle cx="420" cy="250" r="13" class="bf"/><text x="420" y="226" text-anchor="middle" class="ts" style="fill:#2f6fd6">仲間の記録</text></g>
+<g data-s="5" data-e="5"><rect x="460" y="36" width="150" height="34" rx="17" class="bf"/><text x="535" y="59" text-anchor="middle" class="ts tw tb">Pull origin ↓1</text></g>
+<g data-s="6"><path d="M480 234V146" fill="none" stroke="#2f6fd6" stroke-width="6" class="draw" data-s="6"/><polygon points="468,148 492,148 480,130" class="bf"/><text x="494" y="196" class="ts" style="fill:#2f6fd6;font-weight:700">Pull origin</text></g>
+<g data-s="6" data-at="6:translate(0,-130px)"><circle cx="420" cy="250" r="13" class="bf"/></g>`},
 D:{caps:[
-"緑の太い線が本流の「main」です。丸はコミット（セーブポイント）です。",
-"新しいことを試すときは、本流から枝分かれを作ります。これがブランチです。",
-"枝の上でコミットしても、main には影響しません。失敗しても本流は安全です。",
-"うまくいったら、枝を本流に合流させます。",
-"これが「マージ」です。枝の変更が main に入りました。"
+"上がパソコン、下が GitHub です。緑の線が本流の「main」、丸はコミット（セーブポイント）です。今は、どちらも同じ形です。",
+"パソコンで、作業用の枝（ブランチ）を作ってコミットします。main には影響しないので、本流は安全です。",
+"Push すると、GitHub にも同じ枝が届きます。",
+"GitHub の上で、枝を main に合流させます。これが「マージ」です（くわしくは第7章）。",
+"Pull すると、パソコンの main にもマージが届きます。これで、パソコンと GitHub が同じ形にそろいました。"
 ],
-svg:`<g data-s="1"><path d="M30 190H610" class="lg"/><circle cx="80" cy="190" r="15" class="gf"/><circle cx="170" cy="190" r="15" class="gf"/><text x="30" y="240" class="tb">main（本流）</text></g>
-<path d="M170 190C215 190 220 100 270 100H470" class="lc draw" data-s="2"/>
-<text x="270" y="74" class="tb tc" data-s="2">add-profile（作業用の枝）</text>
-<g data-s="3"><circle cx="320" cy="100" r="15" class="cf"/><circle cx="420" cy="100" r="15" class="cf"/><text x="300" y="240" class="ts tm">← main はそのまま安全</text></g>
-<path d="M470 100C520 100 520 190 560 190" class="lc draw" data-s="4"/>
-<g data-s="5"><circle cx="560" cy="190" r="22" fill="none" stroke="var(--c)" stroke-width="4"/><circle cx="560" cy="190" r="15" class="gf"/><text x="560" y="150" text-anchor="middle" class="tb">マージ</text></g>`},
+svg:`<g data-s="1"><path d="M10 178H630" stroke="#aab8b0" stroke-width="1.5" stroke-dasharray="6 6"/>
+<g transform="translate(34 92) scale(.2)">${pc(0,0)}</g><text x="49" y="146" text-anchor="middle" class="ts tb">パソコン</text>
+<g transform="translate(46 228) scale(.3)">${cloud(0,0)}</g><text x="49" y="268" text-anchor="middle" class="ts tb">GitHub</text>
+<path d="M100 120H620" class="lg"/><circle cx="140" cy="120" r="13" class="gf"/><circle cx="210" cy="120" r="13" class="gf"/><text x="100" y="102" class="ts tm">main</text>
+<path d="M100 250H620" class="lg"/><circle cx="140" cy="250" r="13" class="gf"/><circle cx="210" cy="250" r="13" class="gf"/><text x="100" y="232" class="ts tm">main</text></g>
+<path d="M210 120C250 120 250 70 290 70H420" class="lc draw" data-s="2"/>
+<g data-s="2"><circle cx="320" cy="70" r="13" class="cf"/><circle cx="390" cy="70" r="13" class="cf"/><text x="290" y="46" class="tb tc">add-profile（作業用の枝）</text></g>
+<g data-s="3" style="color:var(--c)"><path d="M355 84V180" class="lc draw" data-s="3"/><polygon points="343,178 367,178 355,196" class="cf"/><text x="368" y="150" class="ts tc">Push</text></g>
+<path d="M210 250C250 250 250 200 290 200H420" class="lc draw" data-s="3"/>
+<g data-s="3"><circle cx="320" cy="200" r="13" class="cf"/><circle cx="390" cy="200" r="13" class="cf"/></g>
+<path d="M420 200C455 200 455 250 480 250" class="lc draw" data-s="4"/>
+<g data-s="4"><circle cx="480" cy="250" r="20" fill="none" stroke="var(--c)" stroke-width="4"/><circle cx="480" cy="250" r="13" class="gf"/><text x="506" y="226" class="tb">マージ</text></g>
+<g data-s="5"><path d="M600 238V148" fill="none" stroke="#2f6fd6" stroke-width="6" class="draw" data-s="5"/><polygon points="588,150 612,150 600,132" class="bf"/><text x="586" y="196" text-anchor="end" class="ts" style="fill:#2f6fd6;font-weight:700">Pull</text></g>
+<path d="M420 70C455 70 455 120 480 120" class="lc draw" data-s="5"/>
+<g data-s="5"><circle cx="480" cy="120" r="20" fill="none" stroke="var(--c)" stroke-width="4"/><circle cx="480" cy="120" r="13" class="gf"/></g>`},
 E:{caps:[
 "ブランチ add-profile でコミットし、Push しました。ここからがプルリクエスト（PR）です。",
 "「Create Pull Request」を押すと、ブラウザで GitHub が開きます。",

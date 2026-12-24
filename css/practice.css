@@ -87,7 +87,15 @@ html.big .chip{font-size:18px}
 /* 操作の文：枠で囲むとボタンに見えるので、明るい帯＋「操作」のラベルにする */
 .sop{display:block;margin:6px 0 0;background:rgba(255,255,255,.14);border-left:5px solid var(--qy);border-radius:4px;padding:4px 12px;font-weight:700;font-size:20px;color:#fff}
 .sop::before{content:"操作　";color:var(--qy);font-size:15px}
-.sfh{margin:8px 0 0;color:#d7ebdf;font-size:15px}
+.sfh{margin:8px 0 0;color:#fff;font-size:15px;font-weight:700}
+.sq .snav .sbtn:not(.pri){background:transparent;border:2px solid var(--qy);color:#fff}
+.shint{margin:8px 0 0;color:#fff;font-size:15px;background:rgba(242,184,75,.18);border-radius:8px;padding:6px 10px}
+/* 点線の意味の説明（画面見本の上） */
+.slg{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;font-weight:700;color:#3d4a44}
+.slgbox{flex:none;width:26px;height:16px;border:3px dashed var(--qyd);border-radius:4px}
+/* ヒント：答えがある画面だけ明るく、ほかはうすく */
+.spotscr .hdim{opacity:.3;filter:grayscale(.6);transition:opacity .3s}
+.spotscr .hfocus{box-shadow:0 0 0 4px var(--qy);border-radius:10px;transition:box-shadow .3s}
 .sfb{margin:8px 0 0;font-weight:700}.sfb.ok{color:var(--qy);font-size:20px}.sfb.ng{color:#ffc2b8}
 .sq .snav{margin-top:8px}.sqx{margin:6px 0 0;color:#fff}
 .sq .sbtn.pri{background:var(--qy);border-color:var(--qy);color:#17573a}
@@ -107,6 +115,6 @@ html.big .chip{font-size:18px}
 @media(max-width:999px){
   .sq{position:sticky;top:62px;z-index:8;box-shadow:0 6px 14px rgba(0,0,0,.12)}
   .chbody .sq{top:0}
-  .sqq{font-size:17px}.sop{font-size:17px;margin-top:4px}.sfh{display:none}
+  .sqq{font-size:17px}.sop{font-size:17px;margin-top:4px}.sfh{font-size:14px;margin-top:6px}
   .sq{padding-left:58px}.sq::before{left:12px;top:12px;width:36px;height:36px;font-size:21px;line-height:36px}
 }
